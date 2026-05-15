@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MetaHub — Katalog Akun FB & WA Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --card: #131826;
+  --fg: #ffffff;
+  --muted: #8895ab;
+  --accent: #4ade80;
+  --accent-2: #facc15;
+  --wa: #25D366;
+  --tg: #2AABEE;
+  --border: #1f2937;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  background-image: 
+    radial-gradient(at 20% 10%, rgba(74,222,128,0.08) 0, transparent 50%),
+    radial-gradient(at 80% 80%, rgba(250,204,21,0.06) 0, transparent 50%);
+}
+::selection { background: var(--accent); color: var(--bg); }
+.container { max-width: 880px; margin: 0 auto; padding: 40px 24px; }
+.header { text-align: center; margin-bottom: 48px; }
+.brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--card); border: 1px solid var(--border);
+  padding: 8px 16px; border-radius: 100px; margin-bottom: 24px;
+  font-size: 13px; color: var(--muted);
+}
+.brand .dot {
+  width: 6px; height: 6px; background: var(--accent);
+  border-radius: 50%; animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.logo {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 64px; font-weight: 800;
+  letter-spacing: -0.04em; line-height: 1; margin-bottom: 16px;
+  background: linear-gradient(135deg, #fff 0%, #8895ab 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.logo .dot-accent { color: var(--accent); -webkit-text-fill-color: var(--accent); }
+.subtitle { color: var(--muted); font-size: 17px; max-width: 500px; margin: 0 auto; }
+.info-bar {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px; margin-bottom: 40px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px; text-align: center;
+}
+.info-item { font-size: 12px; color: var(--muted); }
+.info-item .icon { display: block; font-size: 24px; margin-bottom: 6px; }
+.info-item strong { display: block; color: var(--fg); font-size: 14px; }
+.cat-section { margin-bottom: 40px; }
+.cat-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 14px; font-weight: 700; color: var(--accent);
+  text-transform: uppercase; letter-spacing: 0.15em;
+  margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
+}
+.cat-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.product {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px; margin-bottom: 12px;
+  display: grid; grid-template-columns: 1fr auto; gap: 24px;
+  align-items: center; transition: all .2s;
+  position: relative; overflow: hidden; cursor: pointer;
+}
+.product::after {
+  content: '👆 ORDER SEKARANG';
+  position: absolute; inset: 0;
+  background: rgba(74,222,128,0.95); color: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 18px; opacity: 0;
+  transition: opacity .2s; pointer-events: none;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  letter-spacing: 0.1em;
+}
+.product:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(74,222,128,0.2);
+}
+.product:hover::after { opacity: 1; }
+.product.hot {
+  border-color: rgba(250,204,21,0.4);
+  background: linear-gradient(135deg, var(--card) 0%, rgba(250,204,21,0.05) 100%);
+}
+.product.hot::before {
+  content: '🔥 BEST SELLER';
+  position: absolute; top: 12px; right: 12px;
+  background: var(--accent-2); color: var(--bg);
+  font-size: 10px; font-weight: 700;
+  padding: 4px 10px; border-radius: 100px;
+  letter-spacing: 0.05em; z-index: 1;
+}
+.product.new::before {
+  content: '✨ NEW';
+  position: absolute; top: 12px; right: 12px;
+  background: var(--accent); color: var(--bg);
+  font-size: 10px; font-weight: 700;
+  padding: 4px 10px; border-radius: 100px;
+  letter-spacing: 0.05em; z-index: 1;
+}
+.product-info h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; margin-right: 100px; }
+.product-info p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.product-info p .check { color: var(--accent); margin-right: 4px; }
+.product-price { text-align: right; flex-shrink: 0; }
+.price-num { font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; color: var(--fg); line-height: 1; }
+.price-unit { font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.payment {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 20px; margin-top: 32px; text-align: center;
+}
+.payment-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+.payment-methods { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.pay-tag { background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+.footer {
+  margin-top: 32px; padding-top: 24px;
+  border-top: 1px solid var(--border);
+  text-align: center; color: var(--muted);
+  font-size: 13px; line-height: 1.8;
+}
+.footer strong { color: var(--fg); }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+  z-index: 999; display: none;
+  align-items: center; justify-content: center;
+  padding: 20px; animation: fadeIn .2s;
+}
+.modal-overlay.active { display: flex; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.modal {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px;
+  max-width: 440px; width: 100%; position: relative;
+  animation: slideUp .3s;
+}
+@keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--bg); border: 1px solid var(--border);
+  color: var(--fg); width: 36px; height: 36px;
+  border-radius: 50%; cursor: pointer; font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s;
+}
+.modal-close:hover { background: var(--border); transform: rotate(90deg); }
+.modal-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 22px; font-weight: 800;
+  margin-bottom: 8px; padding-right: 40px;
+}
+.modal-product {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px; margin: 16px 0 24px;
+}
+.modal-product-name { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.modal-product-price {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 28px; font-weight: 800; color: var(--accent);
+}
+.modal-subtitle { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+.order-btn {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 20px; border-radius: 12px;
+  text-decoration: none; font-weight: 700; font-size: 15px;
+  margin-bottom: 12px; transition: all .2s; color: white;
+}
+.order-btn:hover { transform: translateY(-2px); }
+.order-btn .ico-wrap {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.order-btn .label-wrap { flex: 1; }
+.order-btn .label-sm { font-size: 12px; opacity: 0.8; font-weight: 500; }
+.order-btn .label-lg { font-size: 16px; font-weight: 800; }
+.order-btn .arrow { font-size: 24px; opacity: 0.7; }
+.btn-wa { background: var(--wa); }
+.btn-wa:hover { background: #1ebd5a; box-shadow: 0 10px 30px rgba(37,211,102,0.3); }
+.btn-tg { background: var(--tg); }
+.btn-tg:hover { background: #1d99d8; box-shadow: 0 10px 30px rgba(42,171,238,0.3); }
+
+@media (max-width: 600px) {
+  .logo { font-size: 44px; }
+  .product { grid-template-columns: 1fr; }
+  .product-price { border-top: 1px solid var(--border); padding-top: 16px; text-align: left; }
+  .product-info h3 { margin-right: 70px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="brand"><span class="dot"></span>STOK READY · UPDATE 2026</div>
+    <h1 class="logo">Meta<span class="dot-accent">Hub</span>.</h1>
+    <p class="subtitle">Katalog akun Facebook, Business Manager, Fanpage &amp; WhatsApp Meta — siap pakai dengan garansi.</p>
+  </div>
+
+  <div class="info-bar">
+    <div class="info-item"><span class="icon">🛡️</span><strong>Garansi Login</strong></div>
+    <div class="info-item"><span class="icon">⚡</span><strong>Fast Response</strong></div>
+    <div class="info-item"><span class="icon">✅</span><strong>Stok Ready</strong></div>
+    <div class="info-item"><span class="icon">💳</span><strong>Bank Lokal</strong></div>
+  </div>
+
+  <div class="cat-section">
+    <div class="cat-title">Paket FB + BM + Fanpage</div>
+    <div class="product" data-product="FB Isi 1 BM + 1 Fanpage" data-price="65rb">
+      <div class="product-info">
+        <h3>FB Isi 1 BM + 1 Fanpage</h3>
+        <p><span class="check">✓</span>1 Akun FB + 1 BM + 1 Fanpage<br>
+        <span class="check">✓</span>Siap tambah WhatsApp untuk sender<br>
+        <span class="check">✓</span>Garansi login data awal</p>
+      </div>
+      <div class="product-price"><div class="price-num">Rp 65rb</div><div class="price-unit">per akun</div></div>
+    </div>
+    <div class="product hot" data-product="FB Isi 2 BM + 2 Fanpage" data-price="120rb">
+      <div class="product-info">
+        <h3>FB Isi 2 BM + 2 Fanpage</h3>
+        <p><span class="check">✓</span>1 Akun FB + 2 BM + 2 Fanpage<br>
+        <span class="check">✓</span>Tinggal colok WA langsung jalan<br>
+        <span class="check">✓</span>Garansi login data awal</p>
+      </div>
+      <div class="product-price"><div class="price-num">Rp 120rb</div><div class="price-unit">per akun</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section">
+    <div class="cat-title">Akun FB Old / Aged</div>
+    <div class="product" data-product="FB Old Polos (Random)" data-price="25rb">
+      <div class="product-info">
+        <h3>FB Old Polos (Random)</h3>
+        <p><span class="check">✓</span>Akun tahun random 2009-2023<br>
+        <span class="check">✓</span>Cookies + UID + 2FA<br>
+        <span class="check">✓</span>Polos tanpa fanpage</p>
+      </div>
+      <div class="product-price"><div class="price-num">Rp 25rb</div><div class="price-unit">per akun</div></div>
+    </div>
+    <div class="product" data-product="FB Old + 1 Fanpage" data-price="30rb">
+      <div class="product-info">
+        <h3>FB Old + 1 Fanpage</h3>
+        <p><span class="check">✓</span>Akun tahun random 2009-2023<br>
+        <span class="check">✓</span>Cookies + UID + 2FA<br>
+        <span class="check">✓</span>Include 1 fanpage ready</p>
+      </div>
+      <div class="product-price"><div class="price-num">Rp 30rb</div><div class="price-unit">per akun</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section">
+    <div class="cat-title">WhatsApp Meta</div>
+    <div class="product new" data-product="WhatsApp Meta New" data-price="150rb">
+      <div class="product-info">
+        <h3>WhatsApp Meta New</h3>
+        <p><span class="check">✓</span>Nomor WA aktif &amp; ready<br>
+        <span class="check">✓</span>Cocok untuk blast / ads campaign<br>
+        <span class="check">✓</span>Garansi 2 hari (replace jika mati)</p>
+      </div>
+      <div class="product-price"><div class="price-num">Rp 150rb</div><div class="price-unit">per nomor</div></div>
+    </div>
+  </div>
+
+  <div class="payment">
+    <div class="payment-label">Metode Pembayaran</div>
+    <div class="payment-methods">
+      <span class="pay-tag">BCA</span><span class="pay-tag">SeaBank</span>
+      <span class="pay-tag">OVO</span><span class="pay-tag">DANA</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><strong>Garansi FB:</strong> Login — ganti akun jika gagal login</p>
+    <p><strong>Garansi WA:</strong> 2 hari — replace baru jika nomor mati</p>
+    <p style="margin-top: 16px;">© 2026 MetaHub · Be smart buyer 🛡️</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-title">Pilih Cara Order</div>
+    <div class="modal-subtitle">Hubungi admin via WhatsApp atau Telegram untuk order produk ini.</div>
+    <div class="modal-product">
+      <div class="modal-product-name" id="modalProductName">Produk</div>
+      <div class="modal-product-price" id="modalProductPrice">Rp 0</div>
+    </div>
+    <a href="#" class="order-btn btn-wa" id="btnWA">
+      <div class="ico-wrap">💬</div>
+      <div class="label-wrap">
+        <div class="label-sm">Order via</div>
+        <div class="label-lg">WhatsApp</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    <a href="#" class="order-btn btn-tg" id="btnTG">
+      <div class="ico-wrap">✈️</div>
+      <div class="label-wrap">
+        <div class="label-sm">Order via</div>
+        <div class="label-lg">Telegram</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = "6282127341669";
+const TG_USERNAME = "dwmlt11";
+const modal = document.getElementById('orderModal');
+const modalName = document.getElementById('modalProductName');
+const modalPrice = document.getElementById('modalProductPrice');
+const btnWA = document.getElementById('btnWA');
+const btnTG = document.getElementById('btnTG');
+
+document.querySelectorAll('.product').forEach(p => {
+  p.addEventListener('click', () => {
+    const name = p.dataset.product;
+    const price = p.dataset.price;
+    modalName.textContent = name;
+    modalPrice.textContent = 'Rp ' + price;
+    const msg = `Halo, mau order *${name}* (Rp ${price}). Cek stok ya 🙏`;
+    btnWA.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    btnTG.href = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(msg)}`;
+    modal.classList.add('active');
+  });
+});
+
+function closeModal() { modal.classList.remove('active'); }
+modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
